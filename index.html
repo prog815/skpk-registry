@@ -118,13 +118,32 @@
   }
   .searchbar input[type=text]:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--accent)}
 
-  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
-  .filters select{
-    flex:1; min-width:210px; font-size:14px; padding:10px 12px;
-    border:1px solid var(--line); border-radius:12px;
-    background:var(--panel); color:var(--ink); outline:none;
+  .filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:8px;
+    align-items:flex-start;
   }
-  .filters select:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--accent)}
+
+  .filters select{
+    flex:0 1 auto;
+    width:auto;
+    min-width:180px;
+    max-width:100%;
+    font-size:14px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--panel);
+    color:var(--ink);
+    outline:none;
+  }
+
+  .filters select:focus{
+    border-color:var(--brand);
+    box-shadow:0 0 0 3px var(--accent);
+  }
 
   .meta-line{
     display:flex; justify-content:space-between; align-items:center;
@@ -302,13 +321,15 @@
   }
 
   @media(max-width:640px){
-    .klassik-banner{padding:4px 8px}
-    .wrap{padding:0 12px}
-    h1{font-size:20px}
-    .name{font-size:16px}
-    .searchbar input[type=text]{width:100%; max-width:none}
-    .filters select{min-width:100%}
-    .block-row{flex-wrap:wrap; gap:4px 10px}
+    .filters{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+    .filters select{
+      min-width:min(100%, 240px);
+      max-width:100%;
+      width:auto;
+    }
   }
 </style>
 </head>
