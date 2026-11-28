@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Государственный реестр СКПК — справочник</title>
+<meta name="description" content="Справочный снимок Государственного реестра сельскохозяйственных кредитных потребительских кооперативов (СКПК) Банка России. Поиск по ИНН, ОГРН, наименованию, адресу, руководителю, региону и СРО. Раздельно статус юридического лица, прекращение юрлица и исключение из реестра ЦБ.">
+<link rel="canonical" href="https://prog815.github.io/skpk-registry/">
+<meta property="og:title" content="Государственный реестр СКПК — справочник">
+<meta property="og:description" content="Проверка сельскохозяйственного кредитного потребительского кооператива по данным Банка России: ИНН, ОГРН, регион, адрес, руководитель, СРО, статус юрлица и исключение из реестра.">
+<meta property="og:url" content="https://prog815.github.io/skpk-registry/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/svg+xml" href="https://prog815.github.io/favicon.svg?v=1.0.0">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Государственный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК)",
+  "description": "Справочный снимок открытых данных Банка России о сельскохозяйственных кредитных потребительских кооперативах: действующие кооперативы, кооперативы в стадии ликвидации и реорганизации, ликвидированные кооперативы и записи без статуса СКПК. Есть сведения о юридическом лице, адресе, руководителе, СРО, прекращении юрлица и исключении из реестра Банка России.",
+  "url": "https://prog815.github.io/skpk-registry/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Экосистема «Классик»",
+    "url": "https://prog815.github.io/"
+  },
+  "author": {
+    "@type": "Person",
+    "sameAs": [
+      "https://m.vk.ru/alekseyenin",
+      "https://t.me/AlekseyEnin",
+      "https://max.ru/channel_prog815",
+      "https://www.linkedin.com/in/eavprog/"
+    ]
+  }
+}
+</script>
+
+<script>
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+  ym(105817342, "init", {
+    clickmap: true,
+    trackLinks: true,
+    accurateTrackBounce: true
+  });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/105817342" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SM54ENZHYS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SM54ENZHYS');
+</script>
+
+<script src="https://prog815.github.io/share.js?v=1.0.3" defer></script>
+
+<style>
+  :root{
+    --bg:#f5f7fb; --panel:#ffffff; --ink:#0f172a; --muted:#5b6b7f;
+    --line:#e2e8f0; --brand:#2563eb; --brand-d:#1d4ed8; --accent:#eff6ff;
+    --mark:#fef08a; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+    --radius:16px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --od:#7c3aed; --od-bg:#f3e8ff;
+    --ok:#166534; --ok-bg:#dcfce7; --ok-bd:#bbf7d0;
+    --warn:#92400e; --warn-bg:#fef3c7; --warn-bd:#fde68a;
+    --bad:#991b1b; --bad-bg:#fee2e2; --bad-bd:#fecaca;
+    --gray:#475569; --gray-bg:#e2e8f0; --gray-bd:#cbd5e1;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#0b1120; --panel:#111a2c; --ink:#e6edf7; --muted:#94a3b8;
+      --line:#1e293b; --brand:#60a5fa; --brand-d:#3b82f6; --accent:rgba(96,165,250,.12);
+      --mark:#854d0e; --od:#a78bfa; --od-bg:rgba(167,139,250,.15);
+      --shadow:0 1px 2px rgba(0,0,0,.4);
+      --ok:#86efac; --ok-bg:rgba(22,101,52,.3); --ok-bd:rgba(22,101,52,.5);
+      --warn:#fbbf24; --warn-bg:rgba(146,64,14,.3); --warn-bd:rgba(146,64,14,.5);
+      --bad:#fca5a5; --bad-bg:rgba(153,27,27,.3); --bad-bd:rgba(153,27,27,.5);
+      --gray:#cbd5e1; --gray-bg:rgba(71,85,105,.28); --gray-bd:rgba(148,163,184,.28);
+    }
+  }
+
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:980px;margin:0 auto;padding:0 14px}
+
+  .klassik-banner{display:block;max-width:1200px;margin:0 auto;padding:8px 16px;text-decoration:none;opacity:.9}
+  .klassik-banner:hover{opacity:1}
+  .klassik-banner img{display:block;width:100%;height:auto}
+
+  header.hero{padding:16px 0 6px}
+  h1{font-size:23px;margin:0 0 4px;letter-spacing:-.02em;line-height:1.25}
+  .sub{color:var(--muted);margin:0 0 12px;font-size:14px}
+
+  .search-container{padding:12px 0 8px;}
+  .searchbar{display:flex; gap:8px; align-items:stretch; flex-wrap:wrap;}
+  .searchbar input[type=text]{
+    flex:1; min-width:220px; font-size:16px; padding:12px 16px;
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--panel); color:var(--ink); outline:none;
+    transition:border-color .2s;
+  }
+  .searchbar input[type=text]:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--accent)}
+
+  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
+  .filters select{
+    flex:1; min-width:210px; font-size:14px; padding:10px 12px;
+    border:1px solid var(--line); border-radius:12px;
+    background:var(--panel); color:var(--ink); outline:none;
+  }
+  .filters select:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--accent)}
+
+  .meta-line{
+    display:flex; justify-content:space-between; align-items:center;
+    margin:12px 2px 8px; font-size:13px; color:var(--muted);
+  }
+  .meta-line .count b{color:var(--ink)}
+  .meta-line .clear-link{color:var(--muted); text-decoration:underline dashed; cursor:pointer}
+  .meta-line .clear-link:hover{color:var(--brand)}
+
+  #status{
+    padding:48px 4px;
+    text-align:center;
+    color:var(--muted);
+    animation:fade-in .25s ease-out;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  #status .spinner{
+    width:46px; height:46px; border-radius:50%;
+    border:3px solid var(--line);
+    border-top-color:var(--brand);
+    margin:0 auto 16px;
+    animation:spin .85s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #status .loading-text{
+    font-size:15px; font-weight:500; color:var(--ink);
+    margin-bottom:6px;
+  }
+  #status .loading-text .dots span{
+    display:inline-block; opacity:0;
+    animation:dot-pulse 1.4s infinite;
+  }
+  #status .loading-text .dots span:nth-child(2){ animation-delay:.2s; }
+  #status .loading-text .dots span:nth-child(3){ animation-delay:.4s; }
+  @keyframes dot-pulse {
+    0%, 60%, 100% { opacity: 0; }
+    30% { opacity: 1; }
+  }
+  #status .substatus{
+    font-size:12px; color:var(--muted);
+    margin-top:4px;
+  }
+  #status .err{color:#e11d48; font-weight:500;}
+
+  #results{display:flex; flex-direction:column; gap:12px; padding-bottom:8px}
+
+  .card{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); padding:16px;
+    box-shadow:var(--shadow); position:relative;
+    transition:border-color .2s;
+  }
+  .card:hover{border-color:var(--brand)}
+  .card.highlight{border-color:var(--brand); box-shadow:0 0 0 2px var(--accent), var(--shadow)}
+
+  .row1{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+
+  .id-badge{
+    font-family:var(--mono); font-size:12px; font-weight:600;
+    background:var(--accent); color:var(--brand-d);
+    border:1px solid var(--line); border-radius:6px;
+    padding:2px 8px; cursor:pointer;
+  }
+  .id-badge:hover{border-color:var(--brand)}
+
+  .status-badge{
+    font-size:11px; font-weight:600; border-radius:999px; padding:2px 10px;
+    border:1px solid transparent;
+  }
+  .status-active{background:var(--ok-bg); color:var(--ok); border-color:var(--ok-bd)}
+  .status-process{background:var(--warn-bg); color:var(--warn); border-color:var(--warn-bd)}
+  .status-inactive{background:var(--gray-bg); color:var(--gray); border-color:var(--gray-bd)}
+
+  .type-badge{
+    font-size:11px; font-weight:600; border-radius:999px; padding:2px 10px;
+    border:1px solid var(--line); background:var(--bg); color:var(--muted);
+  }
+
+  .name{
+    font-size:18px; font-weight:600; line-height:1.4; margin-bottom:4px; color:var(--ink);
+  }
+  .short-name{
+    font-size:13px; color:var(--muted); margin-bottom:10px;
+  }
+
+  .details-grid{
+    display:grid; grid-template-columns:1fr; gap:6px; font-size:13px; margin-bottom:12px;
+  }
+  .details-grid .lbl{color:var(--muted)}
+  .details-grid .val{font-weight:500}
+
+  .block{
+    border:1px solid var(--line); border-radius:10px;
+    padding:10px 14px; margin:10px 0; background:var(--bg);
+  }
+  .block-red{background:var(--bad-bg); border-color:var(--bad-bd)}
+  .block-gray{background:var(--gray-bg); border-color:var(--gray-bd)}
+  .block-sro{background:var(--accent); border-color:var(--line)}
+  .block-title{font-size:12px; font-weight:600; color:var(--ink); margin-bottom:6px; letter-spacing:.01em}
+  .block-row{display:flex; gap:10px; align-items:baseline; font-size:13px; padding:2px 0}
+  .block-lbl{flex:0 0 auto; color:var(--muted)}
+  .block-val{font-weight:500}
+  .empty-val{color:var(--muted); font-style:italic; font-weight:400}
+
+  mark{background:var(--mark); color:inherit; border-radius:2px; padding:0 1px}
+
+  .actions{
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+    padding-top:12px; border-top:1px dashed var(--line);
+  }
+  .action-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12px; font-weight:500; color:var(--muted);
+    background:transparent; border:1px solid transparent;
+    border-radius:6px; padding:4px 8px; cursor:pointer;
+    transition:all .2s; font-family:inherit;
+  }
+  .action-btn:hover{background:var(--accent); color:var(--brand-d); border-color:var(--accent)}
+  .action-btn[aria-disabled="true"]{opacity:.55; cursor:not-allowed}
+  a.action-btn{color:var(--brand-d); border-color:var(--line); background:var(--accent)}
+  a.action-btn:hover{text-decoration:none; border-color:var(--brand)}
+
+  .share-slot{display:inline-flex}
+  .share-slot klassik-share{display:inline-flex; align-items:center}
+
+  .noresult{
+    padding:32px 4px; text-align:center; color:var(--muted); line-height:1.6;
+  }
+  .noresult-actions{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px}
+
+  .more{
+    display:block; width:100%; margin:16px 0; padding:14px;
+    font-size:14px; font-weight:600; border:1px solid var(--line);
+    border-radius:var(--radius); background:var(--panel);
+    color:var(--brand); cursor:pointer;
+  }
+  .more:hover{border-color:var(--brand); background:var(--accent)}
+  .more[hidden]{display:none!important}
+
+  footer{margin:40px 0; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px}
+  footer .stats{margin:0 0 4px; font-weight:500; color:var(--ink)}
+  footer .date-line{margin:0 0 16px; font-size:12px}
+  footer .links{display:flex; flex-direction:column; gap:12px}
+  footer .row-label{font-size:12px; color:var(--muted); margin-bottom:2px}
+  footer a{color:var(--brand)}
+
+  footer .disc{
+    font-size:12px; margin-top:16px; line-height:1.55;
+    background:var(--od-bg); border:1px solid rgba(124,58,237,.2);
+    border-radius:10px; padding:12px 14px; color:var(--ink);
+  }
+
+  .fab{
+    position:fixed; right:20px; width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--line); background:var(--panel); color:var(--brand-d);
+    font-size:20px; cursor:pointer; box-shadow:var(--shadow);
+    display:none; align-items:center; justify-content:center; z-index:40;
+  }
+  .fab.up{bottom:80px} .fab.down{bottom:24px} .fab.show{display:flex}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:99px;
+    font-size:13px; font-weight:500; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; z-index:60;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  .noscript-msg{
+    background:#fff3cd; color:#856404; padding:15px; border-radius:8px;
+    margin:20px 0; border:1px solid #ffeeba;
+  }
+
+  @media(max-width:640px){
+    .klassik-banner{padding:4px 8px}
+    .wrap{padding:0 12px}
+    h1{font-size:20px}
+    .name{font-size:16px}
+    .searchbar input[type=text]{width:100%; max-width:none}
+    .filters select{min-width:100%}
+    .block-row{flex-wrap:wrap; gap:4px 10px}
+  }
+</style>
+</head>
+<body>
+
+<a class="klassik-banner" href="https://prog815.github.io/" title="На главную — все справочники">
+  <img src="https://prog815.github.io/banner.svg?v=1.0.1" alt="Экосистема «Классик» — все справочники">
+</a>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>Государственный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК)</h1>
+    <p class="sub">Справочный снимок реестра Банка России. Проверьте СКПК перед вступлением в кооператив или оформлением займа: реквизиты, регион, адрес, руководитель, сведения о СРО, статус юридического лица и исключение из реестра ЦБ.</p>
+  </header>
+
+  <noscript>
+    <div class="noscript-msg">
+      Для работы поиска и отображения карточек необходим JavaScript.
+    </div>
+  </noscript>
+
+  <div class="search-container">
+    <div class="searchbar">
+      <input id="q" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Поиск по названию, ИНН, ОГРН, адресу, руководителю или СРО..."
+             title="Точный поиск: 10 цифр — ИНН кооператива, 13 цифр — ОГРН кооператива или ОГРН СРО. Регион и категория выбираются фильтрами ниже.">
+    </div>
+    <div class="filters">
+      <select id="category" title="Фильтр по категории выгрузки Банка России"></select>
+      <select id="region" title="Фильтр по субъекту Российской Федерации"></select>
+    </div>
+  </div>
+
+  <div class="meta-line">
+    <div class="count" id="count">Загрузка...</div>
+    <div class="clear-link" id="clear-all" style="display:none" title="Сбросить поиск и фильтры">Очистить</div>
+  </div>
+
+  <div id="status">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="loading-text">
+      <span id="loading-text">Загрузка реестра СКПК</span><span class="dots"><span>.</span><span>.</span><span>.</span></span>
+    </div>
+    <div class="substatus">Файл ~350 КБ. Обычно несколько секунд.</div>
+  </div>
+
+  <div id="results"></div>
+
+  <button class="more" id="more" hidden>Показать ещё</button>
+
+  <footer>
+    <p class="stats" id="footstats">Справочный снимок Государственного реестра СКПК.</p>
+    <p class="date-line" id="footdate"></p>
+
+    <div class="links">
+      <div>
+        <div class="row-label">Источник данных (машиночитаемый снимок):</div>
+        <a href="https://www.cbr.ru/vfs/finmarkets/files/supervision/list_skpk.xlsx" target="_blank" rel="noopener">Банк России — Государственный реестр СКПК (Excel)</a>
+      </div>
+      <div>
+        <div class="row-label">Первоисточники для сверки:</div>
+        <a href="https://www.cbr.ru/admissionfinmarket/navigator/skpk/" target="_blank" rel="noopener">Сельскохозяйственные кредитные потребительские кооперативы на сайте Банка России</a> ·
+        <a href="https://github.com/prog815/skpk-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника">О справочнике</a>
+      </div>
+      <div>
+        <div class="row-label">Экосистема проектов:</div>
+        <a href="https://prog815.github.io/" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
+      </div>
+      <div>
+        <div class="row-label">Обсуждение проекта и обратная связь:</div>
+        <a href="https://m.vk.ru/alekseyenin" target="_blank" rel="me noopener">ВКонтакте</a> ·
+        <a href="https://t.me/AlekseyEnin" target="_blank" rel="me noopener">Telegram</a> ·
+        <a href="https://max.ru/channel_prog815" target="_blank" rel="me noopener">MAX</a> ·
+        <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <p class="disc">
+      Данные предоставляются как есть, на дату снимка. Это отдельный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК). Не смешивайте его с обычными кредитными потребительскими кооперативами (КПК): это разные реестры Банка России.<br><br>
+      Сведения о членстве в саморегулируемой организации (СРО) показываются отдельно. Если поля СРО пустые, справочник пишет «В выгрузке не указано». Отсутствие сведений в выгрузке не означает, что кооператив не состоит в СРО.<br><br>
+      Прекращение юридического лица и исключение из реестра Банка России — разные события. В карточке они показываются отдельными блоками.<br><br>
+      Справочный снимок официального реестра. Данные обновляются ежедневно.
+    </p>
+  </footer>
+</div>
+
+<button class="fab up" id="fabUp" title="Прокрутить страницу в начало">↑</button>
+<button class="fab down" id="fabDown" title="Прокрутить страницу в конец">↓</button>
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PAGE = 20;
+  var DATA = [];
+  var META = null;
+  var ACT_DATE = '—';
+  var activeDeepLinkCode = null;
+  var view = { list: [], shown: 0 };
+  var loadingInterval = null;
+  var currentParsed = [];
+  var currentPureId = false;
+
+  var DEFAULT_CATEGORY = 'Действующие';
+  var ALL_CATEGORY = 'Все категории';
+  var ALL_REGION = 'Все регионы';
+  var effectiveDefaultCategory = DEFAULT_CATEGORY;
+
+  var els = {
+    q: document.getElementById('q'),
+    category: document.getElementById('category'),
+    region: document.getElementById('region'),
+    clearAll: document.getElementById('clear-all'),
+    count: document.getElementById('count'),
+    status: document.getElementById('status'),
+    loadingText: document.getElementById('loading-text'),
+    results: document.getElementById('results'),
+    more: document.getElementById('more'),
+    footstats: document.getElementById('footstats'),
+    footdate: document.getElementById('footdate'),
+    fabUp: document.getElementById('fabUp'),
+    fabDown: document.getElementById('fabDown'),
+    toast: document.getElementById('toast')
+  };
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function escRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function normName(s){ return String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function plural(n, one, few, many){
+    var m10 = n % 10, m100 = n % 100;
+    if(m10 === 1 && m100 !== 11) return one;
+    if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
+  function highlight(text, tokens){
+    if(!tokens || !tokens.length || !text) return esc(text);
+    var html = esc(text);
+    for(var i=0; i<tokens.length; i++){
+      var t = tokens[i];
+      if(!t) continue;
+      var re = new RegExp('(' + escRe(esc(t)) + ')', 'gi');
+      html = html.replace(re, '<mark>$1</mark>');
+    }
+    return html;
+  }
+
+  function mapRecord(it){
+    return {
+      id: String(it['ID'] || '').trim(),
+      ogrn: String(it['ОГРН'] || '').trim(),
+      inn: String(it['ИНН'] || '').trim(),
+      sheet: String(it['Лист'] || '').trim(),
+      category: String(it['Категория'] || '').trim(),
+      status: String(it['Статус'] || '').trim(),
+      name: String(it['Полное наименование'] || '').trim(),
+      short_name: String(it['Сокращённое наименование'] || '').trim(),
+      region: String(it['Регион'] || '').trim(),
+      address: String(it['Адрес'] || '').trim(),
+      date_egryul: String(it['Дата внесения в ЕГРЮЛ'] || '').trim(),
+      formation: String(it['Способ образования'] || '').trim(),
+      leader: String(it['Руководитель'] || '').trim(),
+      cessation_date: String(it['Дата прекращения юрлица'] || '').trim(),
+      cessation_method: String(it['Способ прекращения юрлица'] || '').trim(),
+      exclusion_date: String(it['Дата исключения из реестра'] || '').trim(),
+      sro_name: String(it['СРО Наименование'] || '').trim(),
+      sro_ogrn: String(it['СРО ОГРН'] || '').trim(),
+      sro_admission: String(it['Дата приема в СРО'] || '').trim(),
+      sro_termination: String(it['Дата прекращения членства в СРО'] || '').trim(),
+      sro_basis: String(it['Основание прекращения членства в СРО'] || '').trim()
+    };
+  }
+
+  function parseQuery(q){
+    return normName(q).split(/\s+/).filter(Boolean).map(function(t){
+      if(/^\d{10}$/.test(t)) return { inn: t };
+      if(/^\d{13}$/.test(t)) return { ogrn: t };
+      return { text: t };
+    });
+  }
+
+  function isPureId(parsed){
+    return parsed.length === 1 && (parsed[0].inn || parsed[0].ogrn);
+  }
+
+  // Haystack не включает поля фильтров: Категорию, Лист и Регион.
+  function recordBlob(r){
+    return normName([
+      r.id, r.ogrn, r.inn,
+      r.status,
+      r.name, r.short_name,
+      r.address,
+      r.leader,
+      r.date_egryul, r.formation,
+      r.cessation_date, r.cessation_method,
+      r.exclusion_date,
+      r.sro_name, r.sro_ogrn,
+      r.sro_admission, r.sro_termination, r.sro_basis
+    ].join(' '));
+  }
+
+  function recordMatches(r, parsed){
+    var blob = null;
+    for(var i=0; i<parsed.length; i++){
+      var p = parsed[i];
+      if(p.inn){
+        if(r.inn !== p.inn) return false;
+      } else if(p.ogrn){
+        if(r.ogrn !== p.ogrn && r.sro_ogrn !== p.ogrn) return false;
+      } else {
+        if(blob === null) blob = recordBlob(r);
+        if(blob.indexOf(p.text) === -1) return false;
+      }
+    }
+    return true;
+  }
+
+  function passesFilters(r){
+    var cat = els.category.value;
+    var reg = els.region.value;
+    if(cat && cat !== ALL_CATEGORY && r.category !== cat) return false;
+    if(reg && reg !== ALL_REGION && r.region !== reg) return false;
+    return true;
+  }
+
+  function filtersActive(){
+    return els.category.value !== effectiveDefaultCategory || els.region.value !== ALL_REGION;
+  }
+
+  function optionHTML(value){
+    return '<option value="' + esc(value) + '">' + esc(value) + '</option>';
+  }
+
+  function populateFilters(){
+    var prio = {};
+    prio[DEFAULT_CATEGORY] = 0;
+    prio['В стадии ликвидации и реорганизации'] = 1;
+    prio['Ликвидированные / без статуса СКПК'] = 2;
+
+    var cats = [];
+    var seenCats = {};
+    for(var i=0; i<DATA.length; i++){
+      var c = DATA[i].category;
+      if(c && !seenCats[c]){
+        seenCats[c] = 1;
+        cats.push(c);
+      }
+    }
+    cats.sort(function(a,b){
+      var pa = prio[a] != null ? prio[a] : 99;
+      var pb = prio[b] != null ? prio[b] : 99;
+      return pa - pb;
+    });
+
+    effectiveDefaultCategory = cats.indexOf(DEFAULT_CATEGORY) >= 0 ? DEFAULT_CATEGORY : (cats[0] || ALL_CATEGORY);
+
+    var catHtml = '';
+    for(var j=0; j<cats.length; j++) catHtml += optionHTML(cats[j]);
+    catHtml += optionHTML(ALL_CATEGORY);
+    els.category.innerHTML = catHtml;
+    els.category.value = effectiveDefaultCategory;
+
+    var regions = {};
+    for(var k=0; k<DATA.length; k++){
+      var rg = DATA[k].region;
+      if(rg) regions[rg] = 1;
+    }
+    var regionList = Object.keys(regions).sort(function(a,b){
+      return a.localeCompare(b, 'ru');
+    });
+
+    var regHtml = optionHTML(ALL_REGION);
+    for(var m=0; m<regionList.length; m++) regHtml += optionHTML(regionList[m]);
+    els.region.innerHTML = regHtml;
+    els.region.value = ALL_REGION;
+  }
+
+  var LOADING_PHASES = [
+    'Загрузка реестра СКПК',
+    'Распаковка данных',
+    'Подготовка справочника'
+  ];
+  var loadingIdx = 0;
+
+  function startLoadingTicker(){
+    stopLoadingTicker();
+    loadingInterval = setInterval(function(){
+      if(!els.loadingText || !els.loadingText.isConnected){
+        stopLoadingTicker();
+        return;
+      }
+      loadingIdx = (loadingIdx + 1) % LOADING_PHASES.length;
+      els.loadingText.textContent = LOADING_PHASES[loadingIdx];
+    }, 1500);
+  }
+  function stopLoadingTicker(){
+    if(loadingInterval){
+      clearInterval(loadingInterval);
+      loadingInterval = null;
+    }
+  }
+
+  async function loadJsonGz(url){
+    var r = await fetch(url, { cache: 'no-cache' });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    if(typeof DecompressionStream === 'undefined') throw new Error('DecompressionStream не поддерживается браузером');
+    var decompressed = r.body.pipeThrough(new DecompressionStream('gzip'));
+    var text = await new Response(decompressed).text();
+    return JSON.parse(text);
+  }
+
+  function syncCodeToUrl(code){
+    var url = new URL(window.location);
+    if(code) url.searchParams.set('code', code);
+    else url.searchParams.delete('code');
+    history.replaceState(null, '', url.toString());
+  }
+  function clearCodeFromUrl(){ syncCodeToUrl(null); }
+
+  function updateClearVisibility(){
+    var hasQuery = String(els.q.value || '').length > 0;
+    var hasCode = !!activeDeepLinkCode;
+    els.clearAll.style.display = (hasQuery || hasCode || filtersActive()) ? 'block' : 'none';
+  }
+
+  async function boot(){
+    try{
+      startLoadingTicker();
+
+      var base = location.pathname.replace(/index\.html$/, '');
+      if(base.charAt(base.length - 1) !== '/') base += '/';
+
+      var raw = await loadJsonGz(base + 'skpk.json.gz');
+      META = await loadJsonGz(base + 'skpk_meta.json.gz');
+
+      if(!Array.isArray(raw)) throw new Error('bad data shape');
+
+      DATA = raw.map(mapRecord);
+      populateFilters();
+
+      if(META){
+        ACT_DATE = META.actualization_date || '—';
+        var n = META.records_count || DATA.length;
+        var baseStats = 'В справочнике ' + fmt(n) + ' ' + plural(n, 'запись', 'записи', 'записей') + '.';
+        var parts = [];
+        var cc = META.category_counts || null;
+        if(cc){
+          if(cc['Действующие']) parts.push(fmt(cc['Действующие']) + ' действующих');
+          if(cc['В стадии ликвидации и реорганизации']) parts.push(fmt(cc['В стадии ликвидации и реорганизации']) + ' в стадии ликвидации и реорганизации');
+          if(cc['Ликвидированные / без статуса СКПК']) parts.push(fmt(cc['Ликвидированные / без статуса СКПК']) + ' ликвидированных / без статуса СКПК');
+        }
+        els.footstats.textContent = baseStats + (parts.length ? ' ' + parts.join(' · ') + '.' : '');
+        els.footdate.textContent = 'Данные актуальны на: ' + ACT_DATE;
+      }
+
+      stopLoadingTicker();
+      els.status.style.display = 'none';
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var codeParam = urlParams.get('code');
+      var qParam = urlParams.get('q');
+
+      if(codeParam){
+        var found = DATA.filter(function(r){ return r.id === codeParam; });
+        if(found.length){
+          activeDeepLinkCode = codeParam;
+          els.category.value = ALL_CATEGORY;
+          els.region.value = ALL_REGION;
+        } else {
+          els.q.value = codeParam;
+        }
+      } else if(qParam){
+        els.q.value = qParam;
+      }
+
+      if(!activeDeepLinkCode){
+        currentParsed = parseQuery(els.q.value);
+        currentPureId = isPureId(currentParsed);
+        if(currentPureId){
+          els.category.value = ALL_CATEGORY;
+          els.region.value = ALL_REGION;
+        }
+      }
+
+      runSearch();
+    }catch(err){
+      console.error(err);
+      stopLoadingTicker();
+      els.status.innerHTML = '<div class="err">Ошибка загрузки: ' + esc(err.message) + '</div>' +
+        '<div style="margin-top:12px"><button class="action-btn" onclick="location.reload()">Повторить</button></div>';
+    }
+  }
+
+  function runSearch(){
+    if(activeDeepLinkCode){
+      view.list = DATA.filter(function(r){ return r.id === activeDeepLinkCode; });
+      currentParsed = [];
+      currentPureId = false;
+    } else {
+      currentParsed = parseQuery(els.q.value);
+      currentPureId = isPureId(currentParsed);
+      view.list = DATA.filter(function(r){
+        return recordMatches(r, currentParsed) && (currentPureId || passesFilters(r));
+      });
+    }
+
+    view.shown = 0;
+    els.results.innerHTML = '';
+    renderCount();
+    renderMore();
+    appendPage();
+    updateClearVisibility();
+  }
+
+  function renderCount(){
+    var total = view.list.length;
+    var shown = Math.min(view.shown, total);
+    els.count.innerHTML = 'Найдено: <b>' + fmt(total) + '</b> · Показано: <b>' + fmt(shown) + '</b>';
+  }
+
+  function renderMore(){
+    var total = view.list.length;
+    var shown = Math.min(view.shown, total);
+    if(shown >= total || total === 0){
+      els.more.hidden = true;
+    } else {
+      els.more.hidden = false;
+      els.more.textContent = 'Показать ещё +' + PAGE + ' (показано ' + fmt(shown) + ' из ' + fmt(total) + ')';
+    }
+  }
+
+  function noResultHTML(){
+    var msg = 'Не найдено в выгрузке на ' + esc(ACT_DATE) + '.';
+
+    if(currentPureId){
+      var kind = currentParsed[0].inn ? 'ИНН' : 'ОГРН';
+      var value = currentParsed[0].inn || currentParsed[0].ogrn;
+      msg += '<br>Запрос «' + esc(value) + '» похож на ' + kind + '.';
+      msg += '<br>Это отдельный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК), не обычных КПК.';
+      msg += '<div class="noresult-actions">' +
+        '<span class="action-btn" aria-disabled="true" title="Реестр КПК будет добавлен отдельным справочником">Поискать этот ' + kind + ' в реестре КПК</span>' +
+      '</div>';
+    } else if(filtersActive()){
+      msg += '<br>Возможно, запись скрыта текущими фильтрами.';
+      msg += '<div class="noresult-actions">';
+      if(els.category.value !== ALL_CATEGORY){
+        msg += '<button type="button" class="action-btn" data-action="all-categories">Показать все категории</button>';
+      }
+      if(els.region.value !== ALL_REGION){
+        msg += '<button type="button" class="action-btn" data-action="reset-region">Сбросить регион</button>';
+      }
+      msg += '<button type="button" class="action-btn" data-action="clear-all">Сбросить всё</button>';
+      msg += '</div>';
+    } else {
+      msg += '<br>Попробуйте изменить запрос: название, ИНН, ОГРН, адрес, руководитель или СРО.';
+    }
+
+    return '<div class="noresult">' + msg + '</div>';
+  }
+
+  function appendPage(){
+    var total = view.list.length;
+    if(total === 0){
+      els.results.innerHTML = noResultHTML();
+      renderCount();
+      renderMore();
+      return;
+    }
+
+    var end = Math.min(view.shown + PAGE, total);
+    var html = [];
+    var queryTokens = els.q.value.trim().split(/\s+/).filter(Boolean);
+
+    for(var i=view.shown; i<end; i++){
+      html.push(cardHTML(view.list[i], queryTokens));
+    }
+    els.results.insertAdjacentHTML('beforeend', html.join(''));
+
+    bindShareButtons();
+
+    view.shown = end;
+    renderCount();
+    renderMore();
+  }
+
+  function bindShareButtons(){
+    if(!window.customElements || !customElements.get('klassik-share')){
+      return;
+    }
+    var slots = els.results.querySelectorAll('.share-slot');
+    for(var j=0; j<slots.length; j++){
+      var fallback = slots[j].querySelector('.btn-share-fallback');
+      if(!fallback) continue;
+
+      var shareText = slots[j].getAttribute('data-share-text');
+
+      var el = document.createElement('klassik-share');
+      el.setAttribute('catalog', 'skpk-registry');
+      el.setAttribute('title', 'Государственный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК)');
+      el.setAttribute('text', shareText);
+      el.setAttribute('url', '');
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'action-btn';
+      btn.title = 'Поделиться этой записью';
+      btn.setAttribute('aria-label', 'Поделиться записью');
+      btn.textContent = '📤 Поделиться';
+
+      el.appendChild(btn);
+      slots[j].replaceChild(el, fallback);
+    }
+  }
+
+  if(window.customElements){
+    customElements.whenDefined('klassik-share').then(bindShareButtons);
+  }
+
+  function categoryBadgeHTML(cat){
+    if(cat === 'Действующие'){
+      return '<span class="status-badge status-active" title="Действующие кооперативы по листу Банка России">🟢 Действующие</span>';
+    }
+    if(cat.indexOf('стадии') !== -1){
+      return '<span class="status-badge status-process" title="Кооператив в стадии ликвидации или реорганизации">🟠 В стадии ликвидации и реорганизации</span>';
+    }
+    return '<span class="status-badge status-inactive" title="Ликвидированные кооперативы или записи без статуса СКПК">⚪ Ликвидировано / без статуса СКПК</span>';
+  }
+
+  function blockRow(lbl, val, title, queryTokens){
+    if(val){
+      return '<div class="block-row" title="' + esc(title) + '">' +
+        '<span class="block-lbl">' + esc(lbl) + '</span>' +
+        '<span class="block-val">' + highlight(val, queryTokens) + '</span>' +
+      '</div>';
+    }
+    return '<div class="block-row" title="В выгрузке не указано">' +
+      '<span class="block-lbl">' + esc(lbl) + '</span>' +
+      '<span class="block-val empty-val">В выгрузке не указано</span>' +
+    '</div>';
+  }
+
+  function detailRow(lbl, val, title, queryTokens){
+    if(!val) return '';
+    return '<div title="' + esc(title) + '"><span class="lbl">' + esc(lbl) + '</span> <span class="val">' + highlight(val, queryTokens) + '</span></div>';
+  }
+
+  function cardHTML(r, queryTokens){
+    var isHighlight = (r.id === activeDeepLinkCode);
+    var idLabel = /^[0-9]{13}$/.test(r.id) ? 'ОГРН' : 'ИНН';
+    var idTitle = idLabel + ' кооператива — нажмите, чтобы скопировать';
+    var nameTitle = 'Полное наименование сельскохозяйственного кредитного потребительского кооператива';
+
+    var shareUrl = window.location.origin + window.location.pathname + '?code=' + encodeURIComponent(r.id);
+    var shareLines = [
+      r.name + (r.short_name ? ' (' + r.short_name + ')' : ''),
+      shareUrl,
+      'Категория: ' + (r.category || '—'),
+      'Статус юридического лица: ' + (r.status || '—'),
+      'ID: ' + r.id
+    ];
+    if(r.inn) shareLines.push('ИНН: ' + r.inn);
+    if(r.ogrn) shareLines.push('ОГРН: ' + r.ogrn);
+    if(r.region) shareLines.push('Регион: ' + r.region);
+    if(r.address) shareLines.push('Адрес: ' + r.address);
+    if(r.date_egryul) shareLines.push('Дата внесения в ЕГРЮЛ: ' + r.date_egryul);
+    if(r.formation) shareLines.push('Способ образования: ' + r.formation);
+    if(r.leader) shareLines.push('Руководитель: ' + r.leader);
+    if(r.cessation_date) shareLines.push('Дата прекращения юрлица: ' + r.cessation_date);
+    if(r.cessation_method) shareLines.push('Способ прекращения юрлица: ' + r.cessation_method);
+    if(r.exclusion_date) shareLines.push('Дата исключения из реестра ЦБ: ' + r.exclusion_date);
+
+    var hasSro = r.sro_name || r.sro_ogrn || r.sro_admission || r.sro_termination || r.sro_basis;
+    if(hasSro){
+      shareLines.push('СРО: ' + (r.sro_name || '—'));
+      if(r.sro_ogrn) shareLines.push('ОГРН СРО: ' + r.sro_ogrn);
+      if(r.sro_admission) shareLines.push('Дата приёма в СРО: ' + r.sro_admission);
+      if(r.sro_termination) shareLines.push('Дата прекращения членства в СРО: ' + r.sro_termination);
+      if(r.sro_basis) shareLines.push('Основание прекращения членства в СРО: ' + r.sro_basis);
+    } else {
+      shareLines.push('СРО: сведения в выгрузке не указаны');
+    }
+
+    shareLines.push('Источник: Банк России, выгрузка на ' + ACT_DATE);
+    var shareText = shareLines.join('\n');
+
+    var details = [];
+
+    details.push(detailRow('Регион:', r.region, 'Субъект Российской Федерации по данным выгрузки Банка России', queryTokens));
+    details.push(detailRow('Адрес:', r.address, 'Адрес юридического лица', queryTokens));
+
+    var reqLine = '<span class="lbl">ИНН:</span> <span class="val">' +
+      (r.inn ? highlight(r.inn, queryTokens) : '<span class="empty-val">В выгрузке не указано</span>') +
+    '</span>';
+    if(r.ogrn){
+      reqLine += ' · <span class="lbl">ОГРН:</span> <span class="val">' + highlight(r.ogrn, queryTokens) + '</span>';
+    }
+    details.push('<div title="Реквизиты юридического лица">' + reqLine + '</div>');
+
+    details.push(detailRow('Статус юрлица:', r.status, 'Статус юридического лица по данным выгрузки', queryTokens));
+    details.push(detailRow('Дата внесения в ЕГРЮЛ:', r.date_egryul, 'Дата внесения записи в ЕГРЮЛ', queryTokens));
+    details.push(detailRow('Способ образования:', r.formation, 'Способ образования юридического лица', queryTokens));
+    details.push(detailRow('Руководитель:', r.leader, 'Лицо, действующее от имени кооператива без доверенности', queryTokens));
+
+    var cessationHtml = '';
+    if(r.cessation_date){
+      cessationHtml =
+        '<div class="block block-red" title="Юридическое лицо прекращено по данным выгрузки">' +
+          '<div class="block-title">Юридическое лицо прекращено</div>' +
+          blockRow('Дата прекращения:', r.cessation_date, 'Дата прекращения юридического лица', queryTokens) +
+          blockRow('Способ прекращения:', r.cessation_method, 'Способ прекращения юридического лица', queryTokens) +
+        '</div>';
+    } else if(r.cessation_method){
+      cessationHtml =
+        '<div class="block" title="Сведения о прекращении юридического лица без даты">' +
+          '<div class="block-title">Сведения о прекращении юридического лица</div>' +
+          blockRow('Дата прекращения:', '', 'Дата прекращения юридического лица', queryTokens) +
+          blockRow('Способ прекращения:', r.cessation_method, 'Способ прекращения юридического лица', queryTokens) +
+        '</div>';
+    }
+
+    var exclusionHtml = '';
+    if(r.exclusion_date){
+      exclusionHtml =
+        '<div class="block block-gray" title="Исключение из Государственного реестра СКПК Банка России">' +
+          '<div class="block-title">Исключён из реестра Банка России</div>' +
+          blockRow('Дата исключения:', r.exclusion_date, 'Дата исключения юридического лица из реестра', queryTokens) +
+        '</div>';
+    }
+
+    var sroHtml;
+    if(hasSro){
+      sroHtml =
+        '<div class="block block-sro" title="Сведения о членстве в саморегулируемой организации в сфере финансового рынка">' +
+          '<div class="block-title">Саморегулируемая организация</div>' +
+          blockRow('Наименование СРО:', r.sro_name, 'Наименование СРО', queryTokens) +
+          blockRow('ОГРН СРО:', r.sro_ogrn, 'ОГРН саморегулируемой организации', queryTokens) +
+          blockRow('Дата приёма:', r.sro_admission, 'Дата приёма в члены СРО', queryTokens) +
+          blockRow('Дата прекращения членства:', r.sro_termination, 'Дата прекращения членства в СРО', queryTokens) +
+          blockRow('Основание прекращения:', r.sro_basis, 'Основание прекращения членства в СРО', queryTokens) +
+        '</div>';
+    } else {
+      sroHtml =
+        '<div class="block block-sro" title="Сведения о членстве в СРО в выгрузке отсутствуют">' +
+          '<div class="block-title">Саморегулируемая организация</div>' +
+          '<div class="block-row">' +
+            '<span class="block-val empty-val">Сведения о членстве в СРО в выгрузке не указаны.</span>' +
+          '</div>' +
+        '</div>';
+    }
+
+    return '<article class="card' + (isHighlight ? ' highlight' : '') + '">' +
+      '<div class="row1">' +
+        '<span class="id-badge" data-id="' + esc(r.id) + '" title="' + esc(idTitle) + '">' + esc(idLabel) + ': ' + highlight(r.id, queryTokens) + '</span>' +
+        categoryBadgeHTML(r.category) +
+        '<span class="type-badge" title="Сельскохозяйственный кредитный потребительский кооператив">🌾 СКПК</span>' +
+      '</div>' +
+      '<div class="name" title="' + esc(nameTitle) + '">' + highlight(r.name, queryTokens) + '</div>' +
+      (r.short_name ? '<div class="short-name" title="Сокращённое наименование">' + highlight(r.short_name, queryTokens) + '</div>' : '') +
+      '<div class="details-grid">' + details.filter(Boolean).join('') + '</div>' +
+      cessationHtml +
+      exclusionHtml +
+      sroHtml +
+      '<div class="actions">' +
+        '<div class="share-slot" data-id="' + esc(r.id) + '" data-share-text="' + esc(shareText) + '" title="Поделиться карточкой кооператива">' +
+          '<button type="button" class="action-btn btn-share-fallback" data-id="' + esc(r.id) + '" title="Поделиться этой записью" aria-label="Поделиться записью">📤 Поделиться</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  var debTimer = null;
+  els.q.addEventListener('input', function(){
+    activeDeepLinkCode = null;
+    clearCodeFromUrl();
+    clearTimeout(debTimer);
+    debTimer = setTimeout(runSearch, 180);
+  });
+
+  els.category.addEventListener('change', function(){
+    activeDeepLinkCode = null;
+    clearCodeFromUrl();
+    runSearch();
+  });
+
+  els.region.addEventListener('change', function(){
+    activeDeepLinkCode = null;
+    clearCodeFromUrl();
+    runSearch();
+  });
+
+  function clearAllAction(){
+    els.q.value = '';
+    els.category.value = effectiveDefaultCategory;
+    els.region.value = ALL_REGION;
+    activeDeepLinkCode = null;
+    clearCodeFromUrl();
+    runSearch();
+    els.q.focus();
+  }
+
+  els.clearAll.addEventListener('click', clearAllAction);
+  els.more.addEventListener('click', appendPage);
+
+  els.results.addEventListener('click', function(ev){
+    var idBadge = ev.target.closest('.id-badge');
+    if(idBadge){
+      var id = idBadge.getAttribute('data-id');
+      navigator.clipboard.writeText(id).then(function(){
+        showToast('Скопировано: ' + id);
+        try { if(window.ym) window.ym(105817342, 'reachGoal', 'skpk_copy_id'); } catch(e){}
+        try { if(window.gtag) window.gtag('event', 'copy_id', { id: id, registry: 'skpk' }); } catch(e){}
+      });
+      return;
+    }
+
+    var actionBtn = ev.target.closest('[data-action]');
+    if(actionBtn){
+      var action = actionBtn.getAttribute('data-action');
+      if(action === 'all-categories'){
+        els.category.value = ALL_CATEGORY;
+        runSearch();
+      } else if(action === 'reset-region'){
+        els.region.value = ALL_REGION;
+        runSearch();
+      } else if(action === 'clear-all'){
+        clearAllAction();
+      }
+    }
+  });
+
+  var toastTimer = null;
+  function showToast(msg){
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ els.toast.classList.remove('show'); }, 1800);
+  }
+
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    els.fabUp.classList.toggle('show', y > 300);
+    els.fabDown.classList.toggle('show', y > 300 && y < max - 40);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  els.fabUp.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  els.fabDown.addEventListener('click', function(){ window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); });
+
+  boot();
+})();
+</script>
+</body>
+</html>
