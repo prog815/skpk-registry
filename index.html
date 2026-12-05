@@ -33,7 +33,8 @@
       "https://m.vk.ru/alekseyenin",
       "https://t.me/AlekseyEnin",
       "https://max.ru/channel_prog815",
-      "https://www.linkedin.com/in/eavprog/"
+      "https://www.linkedin.com/in/eavprog/",
+      "https://x.com/EninAleksey"
     ]
   }
 }
@@ -100,6 +101,7 @@
   a:hover{text-decoration:underline;}
   .wrap{max-width:980px;margin:0 auto;padding:0 14px}
 
+  /* Баннер хаба (v1.0.1 — адаптивный, с тёмной темой) */
   .klassik-banner{display:block;max-width:1200px;margin:0 auto;padding:8px 16px;text-decoration:none;opacity:.9}
   .klassik-banner:hover{opacity:1}
   .klassik-banner img{display:block;width:100%;height:auto}
@@ -126,6 +128,7 @@
     align-items:flex-start;
   }
 
+  /* Селекты не растягиваются равномерно — по содержимому (прямая правка пользователя) */
   .filters select{
     flex:0 1 auto;
     width:auto;
@@ -335,6 +338,7 @@
 </head>
 <body>
 
+<!-- Ссылка на центральный хаб (v1.0.1) -->
 <a class="klassik-banner" href="https://prog815.github.io/" title="На главную — все справочники">
   <img src="https://prog815.github.io/banner.svg?v=1.0.1" alt="Экосистема «Классик» — все справочники">
 </a>
@@ -387,23 +391,24 @@
     <div class="links">
       <div>
         <div class="row-label">Источник данных (машиночитаемый снимок):</div>
-        <a href="https://www.cbr.ru/vfs/finmarkets/files/supervision/list_skpk.xlsx" target="_blank" rel="noopener">Банк России — Государственный реестр СКПК (Excel)</a>
+        <a href="https://cbr.ru/vfs/finmarkets/files/supervision/list_skpk.xlsx" target="_blank" rel="noopener">Банк России — Государственный реестр СКПК (Excel)</a>
       </div>
       <div>
         <div class="row-label">Первоисточники для сверки:</div>
         <a href="https://www.cbr.ru/admissionfinmarket/navigator/skpk/" target="_blank" rel="noopener">Сельскохозяйственные кредитные потребительские кооперативы на сайте Банка России</a> ·
-        <a href="https://github.com/prog815/skpk-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника">О справочнике</a>
+        <a href="https://github.com/prog815/skpk-registry#readme" target="_blank" rel="noopener" title="Исходный код и описание справочника (откроется текст README)">О справочнике</a>
       </div>
       <div>
         <div class="row-label">Экосистема проектов:</div>
-        <a href="https://prog815.github.io/" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
+        <a href="https://prog815.github.io/" target="_blank" rel="noopener" title="Перейти на центральный хаб «Классик»">Центральный хаб «Классик»</a>
       </div>
       <div>
         <div class="row-label">Обсуждение проекта и обратная связь:</div>
         <a href="https://m.vk.ru/alekseyenin" target="_blank" rel="me noopener">ВКонтакте</a> ·
         <a href="https://t.me/AlekseyEnin" target="_blank" rel="me noopener">Telegram</a> ·
         <a href="https://max.ru/channel_prog815" target="_blank" rel="me noopener">MAX</a> ·
-        <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener">LinkedIn</a> ·
+        <a href="https://x.com/EninAleksey" target="_blank" rel="me noopener">X</a>
       </div>
     </div>
 
@@ -411,6 +416,7 @@
       Данные предоставляются как есть, на дату снимка. Это отдельный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК). Не смешивайте его с обычными кредитными потребительскими кооперативами (КПК): это разные реестры Банка России.<br><br>
       Сведения о членстве в саморегулируемой организации (СРО) показываются отдельно. Если поля СРО пустые, справочник пишет «В выгрузке не указано». Отсутствие сведений в выгрузке не означает, что кооператив не состоит в СРО.<br><br>
       Прекращение юридического лица и исключение из реестра Банка России — разные события. В карточке они показываются отдельными блоками.<br><br>
+      Отсутствие кооператива в текущем снимке не подтверждает прекращение его статуса: данные могли ещё не обновиться или запись могла быть переоформлена.<br><br>
       Справочный снимок официального реестра. Данные обновляются ежедневно.
     </p>
   </footer>
@@ -438,6 +444,9 @@
   var ALL_CATEGORY = 'Все категории';
   var ALL_REGION = 'Все регионы';
   var effectiveDefaultCategory = DEFAULT_CATEGORY;
+
+  // Миграция на хаб: данные читаются отсюда (тот же origin => CORS не нужен)
+  var HUB_DATA = 'https://prog815.github.io/data/skpk/';
 
   var els = {
     q: document.getElementById('q'),
@@ -469,6 +478,19 @@
     if(m10 === 1 && m100 !== 11) return one;
     if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
     return many;
+  }
+
+  // Устойчивое форматирование даты: DD.MM.YYYY проходит как есть, ISO YYYY-MM-DD переформатируется
+  function formatDate(s){
+    if(!s) return '';
+    s = String(s).trim();
+    if(s.indexOf('T') !== -1) s = s.split('T')[0];
+    if(/^\d{2}\.\d{2}\.\d{4}$/.test(s)) return s;
+    var p = s.split('-');
+    if(p.length === 3 && /^\d{4}$/.test(p[0]) && /^\d{2}$/.test(p[1]) && /^\d{2}$/.test(p[2])) {
+      return p[2] + '.' + p[1] + '.' + p[0];
+    }
+    return s;
   }
 
   function highlight(text, tokens){
@@ -521,7 +543,8 @@
     return parsed.length === 1 && (parsed[0].inn || parsed[0].ogrn);
   }
 
-  // Haystack не включает поля фильтров: Категорию, Лист и Регион.
+  // Haystack для СКПК: не включает поля фильтров — Категорию, Лист и Регион.
+  // Сырой статус ЕГРЮЛ включён: это не фильтр, а реквизит юрлица.
   function recordBlob(r){
     return normName([
       r.id, r.ogrn, r.inn,
@@ -544,6 +567,7 @@
       if(p.inn){
         if(r.inn !== p.inn) return false;
       } else if(p.ogrn){
+        // 13 цифр: ОГРН кооператива или ОГРН СРО
         if(r.ogrn !== p.ogrn && r.sro_ogrn !== p.ogrn) return false;
       } else {
         if(blob === null) blob = recordBlob(r);
@@ -665,11 +689,9 @@
     try{
       startLoadingTicker();
 
-      var base = location.pathname.replace(/index\.html$/, '');
-      if(base.charAt(base.length - 1) !== '/') base += '/';
-
-      var raw = await loadJsonGz(base + 'skpk.json.gz');
-      META = await loadJsonGz(base + 'skpk_meta.json.gz');
+      // Чтение с хаба (миграция v2.0). Тот же origin => без CORS; cache:'no-cache' внутри loadJsonGz.
+      var raw = await loadJsonGz(HUB_DATA + 'skpk.json.gz');
+      META = await loadJsonGz(HUB_DATA + 'skpk_meta.json.gz');
 
       if(!Array.isArray(raw)) throw new Error('bad data shape');
 
@@ -677,7 +699,7 @@
       populateFilters();
 
       if(META){
-        ACT_DATE = META.actualization_date || '—';
+        ACT_DATE = formatDate(META.actualization_date || '—') || '—';
         var n = META.records_count || DATA.length;
         var baseStats = 'В справочнике ' + fmt(n) + ' ' + plural(n, 'запись', 'записи', 'записей') + '.';
         var parts = [];
@@ -699,6 +721,7 @@
       var qParam = urlParams.get('q');
 
       if(codeParam){
+        // ID уникален, но защищаемся: показываем ВСЕ совпадения.
         var found = DATA.filter(function(r){ return r.id === codeParam; });
         if(found.length){
           activeDeepLinkCode = codeParam;
@@ -708,6 +731,7 @@
           els.q.value = codeParam;
         }
       } else if(qParam){
+        // Поддержка ?q= (шаринг поискового запроса, подготовка к будущему cross-link КПК)
         els.q.value = qParam;
       }
 
@@ -715,6 +739,7 @@
         currentParsed = parseQuery(els.q.value);
         currentPureId = isPureId(currentParsed);
         if(currentPureId){
+          // Чисто-ID-запрос обходит фильтры, чтобы дефолт «Действующие» не спрятал историю.
           els.category.value = ALL_CATEGORY;
           els.region.value = ALL_REGION;
         }
@@ -865,10 +890,11 @@
   }
 
   function blockRow(lbl, val, title, queryTokens){
-    if(val){
+    var formatted = formatDate(val);
+    if(formatted){
       return '<div class="block-row" title="' + esc(title) + '">' +
         '<span class="block-lbl">' + esc(lbl) + '</span>' +
-        '<span class="block-val">' + highlight(val, queryTokens) + '</span>' +
+        '<span class="block-val">' + highlight(formatted, queryTokens) + '</span>' +
       '</div>';
     }
     return '<div class="block-row" title="В выгрузке не указано">' +
@@ -878,8 +904,9 @@
   }
 
   function detailRow(lbl, val, title, queryTokens){
-    if(!val) return '';
-    return '<div title="' + esc(title) + '"><span class="lbl">' + esc(lbl) + '</span> <span class="val">' + highlight(val, queryTokens) + '</span></div>';
+    var formatted = formatDate(val);
+    if(!formatted) return '';
+    return '<div title="' + esc(title) + '"><span class="lbl">' + esc(lbl) + '</span> <span class="val">' + highlight(formatted, queryTokens) + '</span></div>';
   }
 
   function cardHTML(r, queryTokens){
@@ -900,19 +927,19 @@
     if(r.ogrn) shareLines.push('ОГРН: ' + r.ogrn);
     if(r.region) shareLines.push('Регион: ' + r.region);
     if(r.address) shareLines.push('Адрес: ' + r.address);
-    if(r.date_egryul) shareLines.push('Дата внесения в ЕГРЮЛ: ' + r.date_egryul);
+    if(r.date_egryul) shareLines.push('Дата внесения в ЕГРЮЛ: ' + formatDate(r.date_egryul));
     if(r.formation) shareLines.push('Способ образования: ' + r.formation);
     if(r.leader) shareLines.push('Руководитель: ' + r.leader);
-    if(r.cessation_date) shareLines.push('Дата прекращения юрлица: ' + r.cessation_date);
+    if(r.cessation_date) shareLines.push('Дата прекращения юрлица: ' + formatDate(r.cessation_date));
     if(r.cessation_method) shareLines.push('Способ прекращения юрлица: ' + r.cessation_method);
-    if(r.exclusion_date) shareLines.push('Дата исключения из реестра ЦБ: ' + r.exclusion_date);
+    if(r.exclusion_date) shareLines.push('Дата исключения из реестра ЦБ: ' + formatDate(r.exclusion_date));
 
     var hasSro = r.sro_name || r.sro_ogrn || r.sro_admission || r.sro_termination || r.sro_basis;
     if(hasSro){
       shareLines.push('СРО: ' + (r.sro_name || '—'));
       if(r.sro_ogrn) shareLines.push('ОГРН СРО: ' + r.sro_ogrn);
-      if(r.sro_admission) shareLines.push('Дата приёма в СРО: ' + r.sro_admission);
-      if(r.sro_termination) shareLines.push('Дата прекращения членства в СРО: ' + r.sro_termination);
+      if(r.sro_admission) shareLines.push('Дата приёма в СРО: ' + formatDate(r.sro_admission));
+      if(r.sro_termination) shareLines.push('Дата прекращения членства в СРО: ' + formatDate(r.sro_termination));
       if(r.sro_basis) shareLines.push('Основание прекращения членства в СРО: ' + r.sro_basis);
     } else {
       shareLines.push('СРО: сведения в выгрузке не указаны');
